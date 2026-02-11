@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres ser mi novia? 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff5f9e, #7f00ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+}
+
+.card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 0 40px rgba(255,255,255,0.25);
+    animation: aparecer 1.5s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.botones {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+}
+
+button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+.si {
+    background: #ffeb3b;
+    font-weight: bold;
+}
+
+.no {
+    background: #ff1744;
+    color: white;
+    position: relative;
+}
+
+.corazon {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>💖 Tengo algo que preguntarte 💖</h1>
+    <p>
+        Desde que llegaste a mi vida, todo tiene más sentido,<br>
+        y me siento feliz a tu lado.<br><br>
+        ¿Te gustaría ser mi novia?
+    </p>
+
+    <div class="botones">
+        <button class="si" onclick="aceptar()">💍 Sí, quiero</button>
+        <button class="no" onmouseover="moverNo()">😳 No</button>
+    </div>
+</div>
+
+<script>
+function aceptar() {
+    document.querySelector(".card").innerHTML =
+        "<h1>💖 ¡Dijo que SÍ! 💖</h1>" +
+        "<p>Hoy empieza algo hermoso.<br>Prometo cuidarte siempre.</p>" +
+        "<h2>✨ Te amo AntoPanto Esta Feliz ✨</h2>";
+ 
+    lanzarCorazones();
+}
+
+function moverNo() {
+    var btn = document.querySelector(".no");
+    var x = Math.random() * 200 - 100;
+    var y = Math.random() * 200 - 100;
+    btn.style.transform = "translate(" + x + "px, " + y + "px)";
+}
+
+function lanzarCorazones() {
+    for (var i = 0; i < 25; i++) {
+        var corazon = document.createElement("div");
+        corazon.className = "corazon";
+        corazon.innerHTML = "❤️";
+        corazon.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(corazon);
+
+        setTimeout(function() {
+            corazon.remove();
+        }, 6000);
+    }
+}
+</script>
+
+</body>
+</html>
